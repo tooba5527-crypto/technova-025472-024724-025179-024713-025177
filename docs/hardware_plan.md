@@ -1,4 +1,18 @@
 # Module 1: Hardware and Operating System Plan
+## Our Lab PC
+
+We checked our own laptop using Task Manager and msinfo32.
+
+| Part | What we found |
+|---|---|
+| Laptop | Dell Latitude E7440 |
+| Processor | Intel Core i7-4600U, 2.10 GHz, 2 cores |
+| RAM | 8 GB DDR3 |
+| Storage | 128 GB Samsung SSD (C drive) and 466 GB HGST HDD (D drive) |
+| Motherboard | Dell Inc. (BaseBoard Product was blank in msinfo32) |
+| Operating System | Windows 10 Pro |
+
+This laptop is old and has only 8 GB RAM, so it becomes slow when many programs are open together. That is why our new workstation plan has 16 GB RAM and a faster NVMe SSD.
 
 ## 1. Workstation for Staff and Developers
 Budget: PKR 120,000
