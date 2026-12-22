@@ -29,3 +29,14 @@ Last Host: 192.168.20.110
 Broadcast: 192.168.20.111
 Gateway: 192.168.20.97
 Reason: 10 hosts ke liye /28 liya, is mein 14 hosts ki jagah hoti hai.
+
+### Cable type
+- PC to switch: straight-through Cat6 cable, because a PC and a switch are different devices.
+- Server to switch: straight-through Cat6 cable, for the same reason.
+- Switch to router: straight-through Cat6 cable.
+Crossover cable is not needed because no two same devices are connected directly. Fibre is not needed because all rooms are in one building and every cable is shorter than 100 metres.
+
+### Topology
+Star topology is used for the Developers network. All PCs and the server connect to one central switch.
+Advantage: if one cable breaks, only that one computer stops working and the rest of the office keeps running.
+Disadvantage: if the central switch fails, the whole network stops.
