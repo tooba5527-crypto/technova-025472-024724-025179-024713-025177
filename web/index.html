@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Secure Solutions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>TechNova</h1>
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#network">Network</a>
+<a href="#contact">Contact</a>
+<button id="darkBtn">Dark Mode</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<h2>Secure Digital Office Solutions</h2>
+<p>We plan, build and secure small office IT setups.</p>
+<p id="clock">Time: --:--:--</p>
+</section>
+
+<section id="about">
+<h2>About Us</h2>
+<p>TechNova Secure Solutions is a startup opening a new office for 85 devices in three groups: Staff, Developers and Guests. We are the new IT team.</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="cards">
+<div class="card"><h3>Network Design</h3><p>VLSM, star topology and secure office network.</p></div>
+<div class="card"><h3>Web Development</h3><p>Modern responsive company websites.</p></div>
+<div class="card"><h3>Cyber Security</h3><p>Firewall, log analysis and secure sharing.</p></div>
+</div>
+</section>
+
+<section id="network">
+<h2>Our Network Plan</h2>
+<table>
+<tr><th>Group</th><th>Network</th><th>Mask</th><th>First Host</th><th>Last Host</th><th>Broadcast</th></tr>
+<tr><td>Staff (50)</td><td>192.168.20.0</td><td>/26</td><td>192.168.20.1</td><td>192.168.20.62</td><td>192.168.20.63</td></tr>
+<tr><td>Developers (25)</td><td>192.168.20.64</td><td>/27</td><td>192.168.20.65</td><td>192.168.20.94</td><td>192.168.20.95</td></tr>
+<tr><td>Guests (10)</td><td>192.168.20.96</td><td>/28</td><td>192.168.20.97</td><td>192.168.20.110</td><td>192.168.20.111</td></tr>
+</table>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<form id="contactForm">
+<label>Name:</label>
+<input type="text" id="name" placeholder="Your name">
+<label>Email:</label>
+<input type="text" id="email" placeholder="you@example.com">
+<label>Message:</label>
+<textarea id="message" placeholder="Write at least 10 characters"></textarea>
+<button type="submit">Send Message</button>
+<p id="formMsg"></p>
+</form>
+</section>
+</main>
+
+<footer>
+<p>&copy; <span id="year"></span> TechNova Secure Solutions. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
