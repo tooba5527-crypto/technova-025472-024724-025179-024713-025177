@@ -1,0 +1,30 @@
+sudo mkdir -p /srv/technova/staff /srv/technova/dev /srv/technova/guest
+sudo groupadd staff
+sudo groupadd dev
+sudo groupadd guest
+sudo useradd -m alice
+sudo useradd -m fatima
+sudo useradd -m jasmine
+sudo usermod -aG staff alice
+sudo usermod -aG dev fatima
+sudo usermod -aG guest jasmine 
+sudo chgrp staff /srv/technova/staff
+sudo chgrp dev /srv/technova/dev
+sudo chgrp guest /srv/technova/guest
+sudo chmod 770 /srv/technova/staff
+sudo chmod 770 /srv/technova/dev
+sudo chmod 755 /srv/technova/guest
+ls -l /srv/technova
+mkdir -p ~/linux
+nano ~/linux/server_report.sh
+chmod +x ~/linux/server_report.sh
+~/linux/server_report.sh | tee ~/linux/report_output.txt
+sudo apt update
+sudo apt install nginx -y
+sudo curl -o /var/www/html/index.html https://raw.githubusercontect.com/tooba5527-crypto/technova-025472-024724-025179-024713-025177/main/web/index.html
+sudo curl -o /var/www/html/style.css https://raw.githubusercontect.com/tooba5527-crypto/technova-025472-024724-025179-024713-025177/main/web/style.css
+sudo curl -o /var/www/html/script.js https://raw.githubusercontect.com/tooba5527-crypto/technova-025472-024724-025179-024713-025177/main/web/script.js
+sudo systemctl restart nginx
+curl localhost
+
+Explanation: I used chmod 770 for staff and dev so only the group members can read and write, and chmod 755 for guest, so guest can only read.

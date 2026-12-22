@@ -1,0 +1,8 @@
+Tue Dec 22 01:33:23 PM PKT 2026
+tooba-VirtualBox
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        24G   11G   12G  48% /
+total 12
+drwxrwx--- 2 root dev   4096 Dec 22 12:43 dev
+drwxr-xr-x 2 root guest 4096 Dec 22 12:43 guest
+drwxrwx--- 2 root staff 4096 Dec 22 12:43 staff
