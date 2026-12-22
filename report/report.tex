@@ -1,0 +1,214 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  stringstyle=\color{red!70!black},
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\LARGE\bfseries TechNova Secure Solutions - Digital Office in a Box\par}
+\vspace{0.6cm}
+{\Large Lab 14 Report\par}
+\vspace{0.3cm}
+{\large Computer Workshop\par}
+\vspace{2cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Author} & \textbf{Roll Number} \\
+\midrule
+Umaima Abrish & 024713/BECS/F26 \\
+Kinza Batool & 025179/BECS/F26 \\
+Tooba Tul Affaf & 025472/BECS/F26 \\
+Maryam Naveed & 024724/BECS/F26 \\
+Atiqa Khalil & 025177/BECS/F26 \\
+\bottomrule
+\end{tabular}
+\par
+\vspace{1.5cm}
+{\large December 21, 2026\par}
+\vspace{0.5cm}
+{\small\url{https://github.com/tooba5527-crypto/technova-025472-024724-025179-024713-025177}\par}
+\end{titlepage}
+
+\begin{abstract}
+Our group planned, built and secured a small office for TechNova Secure Solutions, with about 85 devices in three groups: Staff, Developers and Guests. The work covers hardware, a VLSM network, a company website, an Ubuntu virtual machine server, Python login log analysis and Windows security. All work is in a Git repository.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Module 1: Hardware and Operating Systems}
+\textbf{Done by:} Atiqa Khalil
+
+\subsection{Hardware Plan}
+\begin{itemize}
+  \item \textbf{Staff workstation:} Ryzen 5 5600, 16 GB RAM, 512 GB NVMe SSD, about PKR 94,000.
+  \item \textbf{Small server:} Ryzen 7 5700X, 64 GB RAM, SSD plus two mirrored hard disks, about PKR 219,000.
+\end{itemize}
+Both are under budget, and the leftover money can buy monitors and a UPS. Normal desktop parts are enough for 85 devices.
+
+\subsection{Operating Systems}
+Developers use Windows 11 with an Ubuntu virtual machine, not dual boot, because a partitioning or bootloader mistake can stop the computer starting. The VM shares RAM with Windows, so developer PCs need 16 GB. The server runs Ubuntu Server LTS because it is free, stable and has long support.
+
+\subsection{Our Lab PC}
+We checked our own laptop using Task Manager and msinfo32.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Details} \\
+\midrule
+Model & Dell Latitude E7440 \\
+CPU & Intel Core i7-4600U 2.10 GHz, 2 cores \\
+RAM & 8 GB DDR3 \\
+Storage & 128 GB Samsung SSD and 466 GB HGST HDD \\
+Motherboard & Dell Inc. (BaseBoard Product was blank in msinfo32) \\
+Operating system & Windows 10 Pro \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This laptop is old and has only 8 GB RAM, so it becomes slow when many programs are open together. That is why our new workstation plan has 16 GB RAM and a faster NVMe SSD.
+
+\section{Module 2: Network Design}
+\textbf{Done by:} Kinza Batool
+
+\subsection{VLSM Plan}
+The block 192.168.20.0/24 is divided with VLSM, largest subnet first, with no overlap. Staff needs 52 addresses so it gets a /26, Developers need 27 so they get a /27, and Guests need 12 so they get a /28.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Group} & \textbf{Network} & \textbf{Mask} & \textbf{First} & \textbf{Last} & \textbf{Broadcast} & \textbf{Gateway} \\
+\midrule
+Staff & 192.168.20.0/26 & 255.255.255.192 & .1 & .62 & .63 & .1 \\
+Developers & 192.168.20.64/27 & 255.255.255.224 & .65 & .94 & .95 & .65 \\
+Guests & 192.168.20.96/28 & 255.255.255.240 & .97 & .110 & .111 & .97 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Packet Tracer Topology}
+Kinza built the Developers network in Cisco Packet Tracer as a star topology with one switch named Dev-Switch, three PCs and one server. She used straight-through cables because PCs and a server connect to a switch. The server IP is 192.168.20.66, PC1 is .67, PC2 is .68, PC3 is .69 and the gateway is .65. Pings between devices were successful.
+
+The advantage of a star topology is that one broken cable affects only one device. The disadvantage is that the switch is a single point of failure.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  device/.style={draw, rounded corners, fill=blue!10, minimum width=2.8cm, minimum height=1cm, align=center},
+  switch/.style={draw, fill=orange!20, minimum width=2.8cm, minimum height=1cm, align=center}
+]
+\node[switch] (sw) at (0,0) {Dev-Switch};
+\node[device] (srv) at (0,2.5) {Server\\192.168.20.66};
+\node[device] (pc1) at (-4,0) {PC1\\192.168.20.67};
+\node[device] (pc2) at (0,-2.5) {PC2\\192.168.20.68};
+\node[device] (pc3) at (4,0) {PC3\\192.168.20.69};
+\draw[thick] (sw) -- (srv);
+\draw[thick] (sw) -- (pc1);
+\draw[thick] (sw) -- (pc2);
+\draw[thick] (sw) -- (pc3);
+\end{tikzpicture}
+\caption{Star topology of the Developers network}
+\end{figure}
+
+\section{Module 3: Company Website}
+\textbf{Done by:} Maryam Naveed
+
+The website is a one-page site with semantic HTML: a header with navigation, a main section with About, Services, Network and Contact sections, and a footer. The CSS uses her own colour palette with purple \#4a148c, a flexbox layout for cards, and a media query for screens 600 px wide or smaller.
+
+The contact form is checked by JavaScript without reloading the page:
+\begin{itemize}
+  \item The name must not be empty.
+  \item The email must contain @ and a dot.
+  \item The message must have at least 10 characters.
+\end{itemize}
+Errors are shown in red and success in green. The extra features are a dark-mode button, a live clock and the current year in the footer. The Network section shows the IP plan as an HTML table.
+
+\section{Module 4: Linux Server}
+\textbf{Done by:} Tooba-Tul-Affaf
+
+I chose an Ubuntu virtual machine because it lets me practise Linux safely without changing the Windows system. Inside it I created \texttt{/srv/technova} with the folders \texttt{staff}, \texttt{dev} and \texttt{guest}, and three groups with one user each: alice in staff, fatima in dev and jasmine in guest.
+
+The \texttt{staff} and \texttt{dev} folders use mode 770, so only their own group can read and write. The \texttt{guest} folder uses mode 755, so guests can read but cannot write. Guests cannot open \texttt{staff} because others have no permission there.
+
+I wrote a Bash script \texttt{server\_report.sh} that prints the date, hostname, disk usage and the folder listing, and I saved its output to \texttt{report\_output.txt}. I installed nginx with apt, copied the website files into \texttt{/var/www/html} and checked it with \texttt{curl localhost}. All my commands are saved in \texttt{linux/commands.txt}.
+
+\section{Module 5: Login Log Investigation}
+\textbf{Done by:Umaima Abrish}
+
+Using pandas we loaded \texttt{auth\_log.csv}, counted successful and failed logins and counted failed attempts per source IP. The threshold was more than 10 failed attempts, because a person usually mistypes a password only one to three times. IPs above the threshold were saved to \texttt{suspicious\_ips.txt} and a firewall command for each was written to \texttt{block\_ips.bat}.
+
+We also found the most targeted usernames, checked whether a suspicious IP ever logged in successfully, and found the busiest hour. The most suspicious IP was 203.0.113.45.
+
+\begin{lstlisting}
+import pandas as pd
+
+df = pd.read_csv("auth_log.csv")
+
+failed = df[df["result"] == "FAIL"]
+counts = failed["source_ip"].value_counts()
+suspicious = counts[counts > 10]
+
+with open("block_ips.bat", "w") as f:
+    for ip in suspicious.index:
+        f.write(f'netsh advfirewall firewall add rule name="Block {ip}" '
+                f'dir=in action=block remoteip={ip}\n')
+\end{lstlisting}
+
+\section{Module 6: Secure the Office}
+\textbf{Done by:} Umaima Abrish
+
+On Windows she created the standard user \texttt{opsuser} and confirmed with \texttt{net localgroup Administrators} that it is not an administrator. She set the password policy with \texttt{net accounts}: minimum length 8 and maximum age 90 days, and recorded the output before and after.
+
+She blocked the most suspicious IP 203.0.113.45 from Module 5 and inbound TCP port 23, because Telnet sends passwords as plain text, and confirmed both rules with \texttt{netsh}.
+
+She shared the folder \texttt{TechNova\_Share} with Read only for \texttt{opsuser} and Full control for the administrator, checked with \texttt{net share}. She ran a Windows Defender quick scan and no threats were found. All commands and outputs are in \texttt{security/evidence.md}.
+
+\section{Conclusion}
+
+\subsection{What Worked}
+The VLSM plan used the address block without waste, the website validation worked, the folder permissions behaved as designed, and the Python script found the attacking IPs automatically.
+
+\subsection{What Was Difficult}
+Packet Tracer was not installed, so Kinza first had to make a NetAcad account and download it. In the beginning we also got confused about which IP to give to each PC and what the gateway should be, but the VLSM table made it clear. Uploading to GitHub was also confusing at first because we forgot to press Commit changes after uploading files.
+
+\subsection{What We Would Improve}
+We would add a router with VLANs so the three groups are truly separated, use HTTPS on the web server, run the log analysis automatically every day, and keep the repository backed up.
+\section*{Group Members}
+\addcontentsline{toc}{section}{Group Members}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{GitHub Username} \\
+\midrule
+Maryam Naveed & \href{https://github.com/mn9015752-sketch}{mn9015752-sketch} \\
+Tooba Tul Affaf & \href{https://github.com/tooba5527-crypto}{tooba5527-crypto} \\
+Kinza Batool & \href{https://github.com/Shariyarawan}{Shariyarawan} \\
+Kinza Batool & \href{https://github.com/kinzabatoolawan540-cell}{kinzabatoolawan540-cell} \\
+Umaima Abrish & \href{https://github.com/awanumaima123-droid}{awanumaima123-droid} \\
+Atiqa Khalil & \href{https://github.com/atiqajanjua}{atiqajanjua} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
