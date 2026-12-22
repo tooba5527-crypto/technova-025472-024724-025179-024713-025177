@@ -28,3 +28,5 @@ sudo systemctl restart nginx
 curl localhost
 
 Explanation: I used chmod 770 for staff and dev so only the group members can read and write, and chmod 755 for guest, so guest can only read.
+
+Explanation: I chose the Ubuntu VM because it lets me practice Linux safely without changing my Windows system.
